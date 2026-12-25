@@ -196,7 +196,7 @@ void main(){
   float tw=0.75+0.35*sin(uTime*3.0+vInfo.z*90.0);
   float a=(core*1.0+spark*0.30*step(1.55,vInfo.y))*tw;
   a*=clamp(11.5/vDepth,0.45,1.25);
-  gl_FragColor=vec4(palette(vInfo.x)*(0.82+core*0.88),min(a,1.0));
+  gl_FragColor=vec4(palette(vInfo.x)*(0.76+core*0.78),min(a,1.0));
 }`;
 function shader(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
   if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s;}
@@ -236,14 +236,14 @@ function buildParticles(total){
     const theta=rand(Math.PI*2);
     // filled cone, with denser/brighter spiral bands wrapping around it
     const band=.5+.5*Math.cos(theta-y*5.4);
-    if(Math.random()> .42+.58*Math.pow(band,1.8)) continue;
+    if(Math.random()> .55+.45*Math.pow(band,1.8)) continue;
     const rr=maxR*(.08+.92*Math.sqrt(Math.random()));
     const onBand=band>.78;
     const accent=Math.random();
-    const mix=onBand&&accent<.55?rand(.55,.92)
+    const mix=onBand&&accent<.55?rand(.46,.76)
       :accent<.72?rand(.02,.42):accent<.92?rand(.42,.68):rand(.68,.95);
     put(Math.cos(theta)*rr,y,Math.sin(theta)*rr,mix,
-        onBand?rand(.9,2.1):rand(.55,1.55),0);
+        onBand?rand(.8,1.6):rand(.55,1.5),0);
   }
   for(let k=0;k<groundN;k++){
     const a=rand(Math.PI*2),r=Math.pow(Math.random(),.48)*3.35;
